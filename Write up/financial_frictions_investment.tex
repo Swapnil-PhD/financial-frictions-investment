@@ -1,0 +1,762 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,threeparttable,tabularx,longtable,array,multirow}
+\usepackage{graphicx,subcaption,rotating}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{enumitem}
+\usepackage{float}
+
+\graphicspath{{../figures/}}
+\setstretch{1.08}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0.15em}
+\setlength{\tabcolsep}{5pt}
+\captionsetup{font=small,labelfont=bf}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\IK}{I/K}
+\newcommand{\CFK}{CF/K}
+
+\title{\textbf{Financial Frictions and Corporate Investment}\\
+\large Theoretical Notes, Empirical Analysis, and Structural Estimation}
+\author{Swapnil Sharma}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Overview}
+
+These notes bring together the theory of financial frictions and the empirical analysis I carried out to examine which models of corporate investment are consistent with firm-level data. I first construct an unbalanced panel of U.S. manufacturing firms by combining Compustat with the NBER-CES Manufacturing Industry Database. I then use the panel to estimate average-Q investment equations and investment Euler equations with pooled regressions, difference GMM, and system GMM. Several estimates show a statistical association between cash flow and investment, but the pattern is not stronger among small firms, some coefficients have the opposite sign from the conventional financing-constraint interpretation, and the overidentification tests reject the instrument sets. The reduced-form evidence therefore does not establish that financial constraints caused the observed investment behavior.
+
+I next use structural modeling to examine the mechanisms more directly. I solve a dynamic investment model with stochastic productivity, convex adjustment costs, and equity-issuance costs. Value-function iteration delivers policy functions and an ergodic distribution, and simulated method of moments is used to match investment and payout moments from Compustat. This exercise shows how adjustment costs, market power, and external-finance costs can jointly shape investment. The preliminary structural estimates remain limited by unit inconsistencies, a sparse set of moments, and incomplete statistical inference.
+
+\noindent\textbf{Keywords:} corporate investment, Tobin's Q, cash flow, financing constraints, dynamic panel GMM, value-function iteration, simulated method of moments.
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+Firms invest when they expect new capital to generate enough future profit to justify its cost. In a frictionless financial market, a firm with a good investment opportunity should be able to finance it with retained earnings, debt, or new equity. The source of funds should not change the investment decision. In practice, outside finance can be more expensive than internal funds, lenders may restrict borrowing, and issuing equity may involve fixed and variable costs. I use the term \emph{financial friction} for any such cost or restriction that prevents a firm from financing an otherwise worthwhile investment on the same terms as internally generated funds.
+
+Financial frictions can reach investment through banks as well as through firms. Banks use their own net worth together with deposits to fund loans and other assets. If a bank's balance sheet weakens, it may be unable to maintain the same volume of lending. Credit spreads then rise and firms reduce investment. This mechanism can amplify an initial decline in asset values or bank net worth, while direct central-bank lending can soften the contraction by replacing part of the lost private intermediation \citep{gertlerkaradi2011}. The analysis here focuses on the firm side: whether a company's investment depends on its internal cash flow after its investment opportunities have been taken into account.
+
+To examine this relationship, I construct a panel of U.S. manufacturing firms by combining company accounts from Compustat with industry information from the NBER-CES Manufacturing Industry Database. The industry data provide price deflators and input cost shares. The firm data provide capital expenditure, capital, employment, sales, operating income, cash flow, debt, and stock-market value. After cleaning and merging the two sources, I calculate real investment, real capital, firm growth, productivity, profitability, and cash-flow measures.
+
+The first empirical model uses three main variables. Investment $I_{it}$ is the capital expenditure of firm $i$ during year $t$, and $K_{it}$ is its capital stock at the beginning of that year. Their ratio, $I_{it}/K_{it}$, is the investment rate. Average Q, denoted $Q_{it}$, is the market value of the firm's equity and debt divided by the replacement value of its capital. It is used as a measure of expected investment opportunities. Cash flow, denoted $CF_{it}$, is the money generated internally by the firm's operations after relevant financial and tax payments. The basic relationship is
+\begin{equation}
+\frac{I_{it}}{K_{it}}
+=a_i+\tau_t+\theta Q_{i,t-1}
++\gamma\frac{CF_{i,t-1}}{K_{i,t-1}}+u_{it}.
+\label{eq:intro-q}
+\end{equation}
+The subscript $i$ identifies the firm and $t$ identifies the year. The term $a_i$ captures persistent differences across firms, such as management or average productivity, while $\tau_t$ captures events that affect all firms in a given year. The coefficient $\theta$ measures how investment responds to Q, and $\gamma$ measures whether cash flow has an additional association with investment. The remaining unexplained component is $u_{it}$. If Q measures investment opportunities well and firms can obtain external finance without an extra cost, the model predicts $\gamma=0$. A positive $\gamma$, particularly among firms with limited access to outside finance, is consistent with a financing constraint.
+
+I also examine an investment Euler equation. This approach starts from the firm's optimal choice between investing today and investing later. It imposes restrictions on how current investment should be related to past investment, operating profitability, depreciation, and adjustment costs. I estimate versions based on perfect and imperfect competition. Because investment and profitability can be jointly determined, ordinary regression methods may be misleading. I therefore use a dynamic-panel estimator that relies on appropriately dated past values of the variables as instruments. This method is commonly called the generalized method of moments, or GMM.
+
+The empirical results do not provide a clear financing-constraint finding. Average Q is positive in several specifications but is often imprecisely estimated. Cash flow is significant in some regressions, yet its coefficient is frequently negative and is not stronger among small firms. Diagnostic tests also cast doubt on the instruments used in nearly every GMM specification: they indicate that at least some instruments may not be independent of the unexplained part of investment. The regressions therefore document associations between investment, market valuation, and internal funds, but they do not establish that a shortage of external finance caused the observed investment behavior.
+
+There are also conceptual reasons for caution. Average Q may measure expected profitability poorly, cash flow may contain information about future demand, and imperfect competition can generate a relationship between profit and investment even without a financial friction. Investment-cash-flow sensitivity also need not increase steadily as a firm becomes more constrained. For these reasons, I next use a structural model in which productivity, capital adjustment, and equity-issuance costs are specified separately. I solve the model, calculate its stationary distribution, simulate investment histories, and estimate selected parameters by matching model moments to Compustat moments. This structural analysis makes the competing mechanisms more explicit, although its preliminary estimates remain limited by inconsistent units, a small set of moments, and incomplete statistical inference.
+
+The rest of the notes proceed from theory to measurement and evidence. I first derive the Q and Euler-equation models and explain their identifying assumptions. I then describe the data construction and reduced-form estimates. The final sections present the structural solution, simulations, moment matching, results, and limitations.
+
+\section{Theory and identification}
+
+\subsection{The firm's dynamic investment decision}
+
+Consider a firm that chooses gross investment $I_t$ to maximize the expected present value of dividends:
+\begin{equation}
+V_t(K_t,\xi_t)=\max_{I_t}\left\{D_t+\beta E_t[V_{t+1}(K_{t+1},\xi_{t+1})]\right\},
+\end{equation}
+subject to
+\begin{align}
+K_{t+1}&=I_t+(1-\delta)K_t,\\
+D_t&=\pi(\xi_t)K_t-\frac{b}{2}\left(\frac{I_t}{K_t}\right)^2K_t-P_t^I I_t,\\
+D_t&\geq 0 \qquad [\lambda_t].
+\end{align}
+Here $K_t$ is beginning-of-period capital, $\delta$ is depreciation, $P_t^I$ is the investment-goods price, and $b$ determines the curvature of adjustment costs. The multiplier $\lambda_t$ is the shadow value of relaxing the nonnegative-dividend constraint. An unconstrained firm has $\lambda_t=0$; a constrained firm has $\lambda_t>0$.
+
+The quadratic cost implies a marginal adjustment cost proportional to the investment rate:
+\begin{equation}
+\frac{\partial C(I_t,K_t)}{\partial I_t}=b\frac{I_t}{K_t}.
+\end{equation}
+Large changes in capital are therefore more expensive than gradual adjustment.
+
+\subsection{Marginal q, average Q, and the investment equation}
+
+Marginal q is the increase in firm value created by an additional unit of installed capital,
+\begin{equation}
+q_t=\frac{\partial V_t}{\partial K_t}.
+\end{equation}
+Average Q is the market value of the firm relative to the replacement value of its capital,
+\begin{equation}
+Q_t=\frac{V_t}{K_t}.
+\end{equation}
+Under perfect competition, constant returns, convex adjustment costs, and the homogeneity conditions used in the standard model, marginal q equals average Q. Normalizing $P_t^I=1$, the investment first-order condition becomes
+\begin{equation}
+\frac{I_t}{K_t}=\frac{1}{b}\left[\beta E_t(Q_{t+1})-1\right].
+\label{eq:qmodel}
+\end{equation}
+The empirical proxy for average Q is
+\begin{equation}
+Q_{it}=\frac{\text{market value of equity}_{it}+\text{debt}_{it}}{\text{replacement value of capital}_{it}}.
+\end{equation}
+A value above one means that installed capital is valued more highly than its replacement cost, which should encourage investment.
+
+The financing-constraint test adds lagged cash flow to the Q equation:
+\begin{equation}
+\left(\frac{I}{K}\right)_{it}=a_i+\tau_t+\theta Q_{i,t-1}+\gamma\left(\frac{CF}{K}\right)_{i,t-1}+u_{it}.
+\label{eq:qempirical}
+\end{equation}
+If Q fully captures investment opportunities and external finance is frictionless, internal cash flow should not have an independent effect: $\gamma=0$. A positive $\gamma$, especially among firms thought to have poor access to outside finance, is evidence consistent with a financing constraint. It is not, on its own, proof of one.
+
+\subsection{The Euler equation for capital}
+
+The intertemporal first-order condition can be written as
+\begin{align}
+\frac{I_t}{K_t}+\frac{1}{b}
+=E_t\Bigg[\beta\frac{1+\lambda_{t+1}}{1+\lambda_t}
+\Bigg\{&\frac{\pi_{t+1}}{b}
++\frac{1}{2}\left(\frac{I_{t+1}}{K_{t+1}}\right)^2 \\
+&+(1-\delta)\frac{I_{t+1}}{K_{t+1}}+\frac{1-\delta}{b}\Bigg\}\Bigg].
+\label{eq:euler}
+\end{align}
+For an unconstrained firm, $(1+\lambda_{t+1})/(1+\lambda_t)=1$. If that restriction is imposed on a constrained firm, the empirical equation is misspecified. This yields a second test: estimate the unconstrained equation and examine whether its moment restrictions fail, particularly for firms classified as more likely to be constrained.
+
+Under perfect competition and constant returns, operating profit per unit of capital can proxy for the marginal product of capital. After rearrangement, an estimable equation relates the current investment rate to its lag, operating income per unit of capital, and the squared investment rate. The implied signs are a positive coefficient on lagged investment and negative coefficients on operating profitability and the squared investment rate. The negative profit coefficient arises from the algebraic rearrangement of the Euler condition; it should not be read as an ordinary causal regression of investment on profit.
+
+With imperfect competition, average Q need not equal marginal q. If $\mu$ denotes the markup, marginal profitability includes an output-capital correction:
+\begin{equation}
+MPK_{it}=\pi_{it}-\frac{\mu-1}{\mu}\frac{Y_{it}}{K_{it}}.
+\end{equation}
+The empirical Euler equation therefore includes $Y/K$ when market power is allowed.
+
+\subsection{Why cash-flow sensitivity is hard to interpret}
+
+The conventional test relies on cash flow being a proxy for net worth rather than omitted profitability. Several results weaken that interpretation.
+
+First, average Q can be a noisy measure of marginal investment opportunities. Under imperfect competition or nonconstant returns, marginal q differs from average Q. Cash flow can then enter the investment equation because it forecasts profits, not because firms lack funds. Measurement error in Q creates a similar omitted-variable bias \citep{ericksonwhited2000}.
+
+Second, a positive investment-cash-flow coefficient can reflect agency problems. Managers with free cash flow may overinvest even when external finance is available. Conversely, financially distressed firms may use additional cash to repay debt rather than invest. A weak coefficient can therefore coexist with a severe constraint.
+
+Third, \citet{kaplanzingales1997} show that investment-cash-flow sensitivity need not be monotonic in the degree of financing constraint. In a simple model with internal wealth $W$ and external-finance cost $C(E,k)$,
+\begin{equation}
+\Pi=F(I)-C(E,k), \qquad E=I-W,
+\end{equation}
+the response $dI/dW$ is positive, but its change with wealth or with a constraint index $k$ depends on higher derivatives of both technology and financing costs. A more constrained firm need not have a larger cash-flow coefficient.
+
+Fourth, collateral creates nonlinearity. In the Almeida--Campello model, borrowing is limited by pledgeable assets. For a constrained firm,
+\begin{equation}
+I=\frac{W}{1-\tau},
+\end{equation}
+where $\tau$ measures asset pledgeability. Cash-flow sensitivity rises with tangibility only while the constraint binds; once the first-best investment level is attainable, the sensitivity falls to zero \citep{almeidacampello2007}.
+
+An alternative outcome is the cash-flow sensitivity of cash. A constrained firm trades off current investment against liquidity for future investment. In the Almeida--Campello--Weisbach model, the optimal cash stock $C^*$ equates marginal investment returns across periods, and
+\begin{equation}
+\frac{\partial C^*}{\partial y_0}>0
+\end{equation}
+for constrained firms. Unconstrained firms have no uniquely determined precautionary cash policy. With future cash-flow risk, constrained firms also increase cash holdings when volatility rises, provided the marginal return to future investment is convex \citep{almeidacampelloweisbach2004,hanqiu2007}.
+
+Finally, structural work shows that imperfect competition alone can generate a large profit coefficient in an average-Q regression. \citet{cooperejarque2003} estimate a model with decreasing returns and find that adding external-finance costs does not improve its fit. In related calibrations, investment remains increasing in cash flow, but the regression coefficient can fall as external finance becomes more expensive. The reduced-form cash-flow coefficient is therefore a joint product of technology, market structure, measurement, and finance.
+
+\section{Data construction and measurement}
+
+\subsection{Industry data}
+
+I begin with the 1987-SIC version of the NBER-CES Manufacturing Industry Database. For each four-digit industry and year, I calculate a ten-year moving average of payroll relative to value added,
+\begin{equation}
+s^L_{jt}=\frac{1}{10}\sum_{h=0}^{9}\frac{PAY_{j,t-h}}{VADD_{j,t-h}},
+\end{equation}
+and define the capital share as $s^K_{jt}=1-s^L_{jt}$. I also construct a ten-year moving average of the ratio of value added to shipments,
+\begin{equation}
+vaddfrac_{jt}=\frac{1}{10}\sum_{h=0}^{9}\frac{VADD_{j,t-h}}{VSHIP_{j,t-h}}.
+\end{equation}
+The resulting industry-year file retains these shares together with the shipments and investment price deflators, $piship$ and $piinv$.
+
+\subsection{Compustat sample}
+
+The firm data are drawn from Compustat North America Fundamentals Annual for 1980--2018. The cleaning sequence is summarized in \cref{tab:cleaning}. Compustat is merged many-to-one with NBER-CES by fiscal year and four-digit SIC, and only matched manufacturing observations are retained.
+
+\begin{table}[H]
+\centering
+\caption{Construction of the firm-level panel}
+\label{tab:cleaning}
+\begin{tabularx}{\textwidth}{p{0.07\textwidth}Y}
+\toprule
+Step & Operation \\
+\midrule
+1 & Keep U.S.-incorporated firms and final financial statements. \\
+2 & Remove regulated utilities (SIC 4900--4999) and financial firms (SIC 6000--6999). \\
+3 & Drop observations in which acquisitions exceed 5 percent of total assets. \\
+4 & Replace reported net property, plant, and equipment with its one-year lag so that capital is measured at the beginning of the investment period. \\
+5 & Require assets, capital, employment, capital expenditure, and sales to be positive and nonmissing. \\
+6 & Retain firms with at least two observations before the industry merge. \\
+7 & Merge Compustat with the NBER-CES industry-year file and keep matched observations. \\
+8 & Construct real variables and growth rates, then retain firms with at least five observations. \\
+9 & Winsorize employment growth, output growth, TFPR growth, operating-income rate, and cash-flow rate at the 5th and 95th percentiles. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Constructed variables}
+
+Real investment and capital are
+\begin{equation}
+I_{it}=\frac{capxv_{it}}{piinv_{jt}}, \qquad K_{it}=\frac{ppent_{i,t-1}}{piinv_{jt}},
+\end{equation}
+and the empirical implementation expresses the investment rate as $100I_{it}/K_{it}$. Value-added output is
+\begin{equation}
+Y^{VA}_{it}=\frac{sale_{it}\times vaddfrac_{jt}}{piship_{jt}}.
+\end{equation}
+Employment and output growth use the Davis--Haltiwanger symmetric formula,
+\begin{equation}
+g(x_{it})=100\frac{x_{it}-x_{i,t-1}}{0.5(x_{it}+x_{i,t-1})}.
+\end{equation}
+Revenue productivity is measured as
+\begin{equation}
+TFPR_{it}=\log Y^{VA}_{it}-s^K_{jt}\log K_{it}-s^L_{jt}\log L_{it},
+\end{equation}
+and TFPR growth is the log difference multiplied by 100. Operating income per unit of capital is $oibdp/ppent$. The implemented cash-flow rate is
+\begin{equation}
+\frac{oibdp-intpn-txt+nopi+spi}{ppent}.
+\end{equation}
+
+\subsection{Descriptive evidence}
+
+The winsorized distributions are shown in \cref{fig:hists1,fig:hists2}. Employment and output growth are centered above zero but remain widely dispersed. TFPR growth is approximately centered around zero. Operating income and cash flow have pronounced lower tails even after winsorization.
+
+\begin{figure}[p]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}
+\includegraphics[width=\linewidth]{hist_cashflow_rate.png}
+\caption{Cash-flow rate}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+\includegraphics[width=\linewidth]{hist_empgrowth.png}
+\caption{Employment growth}
+\end{subfigure}
+\vspace{0.8em}
+\begin{subfigure}[t]{0.48\textwidth}
+\includegraphics[width=\linewidth]{hist_operating_income_rate.png}
+\caption{Operating-income rate}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+\includegraphics[width=\linewidth]{hist_outputgrowth.png}
+\caption{Output growth}
+\end{subfigure}
+\caption{Distributions of cleaned firm-level variables}
+\label{fig:hists1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{hist_tfprgrowth.png}
+\caption{Distribution of TFPR growth}
+\label{fig:hists2}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Descriptive statistics after winsorization}
+\label{tab:summary}
+\begin{tabular}{lrrrr}
+\toprule
+Variable & Mean & Std. dev. & Minimum & Maximum \\
+\midrule
+Employment growth & 1.241 & 18.722 & -40.336 & 38.462 \\
+Output growth & 6.310 & 28.716 & -53.652 & 70.622 \\
+TFPR growth & 0.654 & 32.300 & -71.835 & 70.071 \\
+Operating-income rate & -0.913 & 4.216 & -14.951 & 3.541 \\
+Cash-flow rate & -1.290 & 4.397 & -15.946 & 2.784 \\
+\bottomrule
+\end{tabular}
+\begin{minipage}{0.88\textwidth}
+\footnotesize\vspace{0.4em}
+\textit{Notes:} Growth rates are expressed in percentage points. Observation counts were not retained in the reported descriptive table.
+\end{minipage}
+\end{table}
+
+\section{Reduced-form investment evidence}
+
+\subsection{Empirical design}
+
+Average Q is constructed as
+\begin{equation}
+Q_{it}=\frac{prcc\_c_{it}\times csho_{it}+dt_{it}}{K_{it}}.
+\end{equation}
+The code removes firm histories containing observations outside the 5th and 95th percentiles of Q and retains firms with at least six consecutive observations. A small-firm indicator equals one when employment is below 75 in the implemented specification. A broader benchmark classification based on 250 workers is considered when assessing robustness.
+
+The pooled specifications provide a descriptive benchmark. Dynamic-panel models are then estimated with lags two through four as internal instruments. Difference GMM removes firm effects by first-differencing and uses lagged levels as instruments. System GMM adds the equation in levels and uses lagged differences as instruments. The reported two-step estimates appear both with Windmeijer-corrected and conventional standard errors. Year effects are included in the GMM specifications.
+
+\subsection{Pooled estimates}
+
+\Cref{tab:olsq} shows that average Q is positive but only marginally significant. Cash flow is negative in the baseline regression. In the interaction specification, the reported main cash-flow coefficient is positive and the small-firm interaction is negative, leaving a negative combined effect for firms classified as small. This is not the pattern predicted by the conventional excess-sensitivity argument.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Pooled Q-model estimates}
+\label{tab:olsq}
+\begin{tabular}{lrr}
+\toprule
+ & (1) Baseline & (2) Size interaction \\
+\midrule
+Average Q & 0.0827 & 0.0827 \\
+ & (1.68) & (1.68) \\
+Cash-flow rate & -5.339*** & 7.607*** \\
+ & (-3.35) & (3.58) \\
+Small-firm indicator &  & 13.07*** \\
+ &  & (5.58) \\
+Small $\times$ cash flow &  & -12.94*** \\
+ &  & (-4.72) \\
+Constant & 26.58*** & 13.60*** \\
+ & (12.96) & (10.49) \\
+\midrule
+$R^2$ & 0.0765 & 0.0765 \\
+Observations & 10,669 & 10,669 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item Robust $t$ statistics in parentheses. * $p<0.05$, ** $p<0.01$, *** $p<0.001$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The pooled Euler estimates in \cref{tab:olseuler} have the signs implied by the rearranged Euler equation: lagged investment is positive, while operating income and the squared investment rate are negative. The lag and squared term are significant, but operating income is not. Adding output relative to capital leaves the other estimates nearly unchanged, and the output-capital coefficient is not significant at conventional levels.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Pooled Euler-equation estimates}
+\label{tab:olseuler}
+\begin{tabular}{lrr}
+\toprule
+ & (1) Perfect competition & (2) Imperfect competition \\
+\midrule
+Lagged investment rate & 0.321*** & 0.321*** \\
+ & (4.39) & (4.39) \\
+Operating-income rate & -1.072 & -1.092 \\
+ & (-0.80) & (-0.82) \\
+Lagged investment rate squared & -0.0000158*** & -0.0000158*** \\
+ & (-5.69) & (-5.70) \\
+Small-firm indicator & -7.180*** & -7.741*** \\
+ & (-6.97) & (-7.27) \\
+Output-capital ratio &  & 0.0277 \\
+ &  & (1.86) \\
+Constant & 0.103 & -0.0801 \\
+ & (0.10) & (-0.07) \\
+\midrule
+$R^2$ & 0.0657 & 0.0659 \\
+Observations & 16,995 & 16,995 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item Robust $t$ statistics in parentheses. * $p<0.05$, ** $p<0.01$, *** $p<0.001$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Difference GMM}
+
+\Cref{tab:diffgmm} reports the two difference-GMM equations. With Windmeijer-corrected inference, average Q is insignificant in all three samples. Cash flow is significant for the full and large-firm samples but is negative, while it is insignificant for small firms. The Euler coefficients have the theoretically expected signs in the full and large-firm samples but are not significant after correction. Conventional two-step standard errors are far smaller and generate implausibly large test statistics.
+
+\begin{sidewaystable}[p]
+\centering
+\begin{threeparttable}
+\caption{Difference-GMM estimates}
+\label{tab:diffgmm}
+\scriptsize
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Windmeijer corrected} & \multicolumn{3}{c}{Uncorrected} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+& Full & Small & Large & Full & Small & Large \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel A: Q-model}}\\
+Average Q & 0.0952 & 0.145 & 0.0952 & 0.0952*** & 0.145 & 0.0952*** \\
+ & (1.72) & (0.32) & (1.73) & (21.10) & (0.53) & (21.11) \\
+Cash-flow rate & -15.67*** & -4.886 & -15.59*** & -15.67*** & -4.886 & -15.59*** \\
+ & (-3.76) & (-0.43) & (-3.50) & (-26.76) & (-0.80) & (-26.55) \\
+Sargan $p$-value & $3.25\times10^{-12}$ & $7.56\times10^{-9}$ & $7.98\times10^{-12}$ & $3.25\times10^{-12}$ & $7.56\times10^{-9}$ & $7.98\times10^{-12}$ \\
+Observations & 8,930 & 129 & 8,801 & 8,930 & 129 & 8,801 \\
+\addlinespace
+\multicolumn{7}{l}{\textit{Panel B: Euler equation}}\\
+Lagged investment rate & 0.525 & -0.135 & 0.526 & 0.525*** & -0.135 & 0.526*** \\
+ & (0.93) & (-0.11) & (0.93) & (496.79) & (-0.11) & (491.96) \\
+Operating-income rate & -10.67 & -5.710 & -10.64 & -10.67*** & -5.710 & -10.64*** \\
+ & (-1.27) & (-0.16) & (-1.27) & (-96.53) & (-0.16) & (-95.52) \\
+Lagged investment rate squared & -0.0000221 & 0.000349 & -0.0000222 & -0.0000221*** & 0.000349 & -0.0000222*** \\
+ & (-1.14) & (0.04) & (-1.14) & (-625.11) & (0.04) & (-620.39) \\
+Sargan $p$-value & 0 & $1.55\times10^{-6}$ & 0 & 0 & $1.55\times10^{-6}$ & 0 \\
+Observations & 14,930 & 238 & 14,692 & 14,930 & 238 & 14,692 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item All specifications include year effects and use lags two through four as GMM-style instruments. Test statistics are in parentheses. The sample labels reproduce the reported tables; the order of the indicator restrictions in the estimation code is inconsistent with those labels. * $p<0.05$, ** $p<0.01$, *** $p<0.001$.
+\end{tablenotes}
+\end{threeparttable}
+\end{sidewaystable}
+
+\subsection{System GMM}
+
+System GMM should help when Q, cash flow, and investment are persistent, but it requires additional stationarity restrictions for the level equation. The corrected full-sample Q-model is numerically unstable: the average-Q estimate is 80.52 with an undefined test statistic, and the cash-flow estimate is zero with an undefined statistic. In the large-firm sample, average Q is positive and cash flow is significantly negative. The Euler coefficients again have the expected signs for the full and large samples, but corrected inference is weak. Every reported overidentification test rejects at conventional levels.
+
+\begin{sidewaystable}[p]
+\centering
+\begin{threeparttable}
+\caption{System-GMM estimates}
+\label{tab:systemgmm}
+\scriptsize
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Windmeijer corrected} & \multicolumn{3}{c}{Uncorrected} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+& Full & Small & Large & Full & Small & Large \\
+\midrule
+\multicolumn{7}{l}{\textit{Panel A: Q-model}}\\
+Average Q & 80.52 & -0.435 & 0.0618* & 0.0617*** & -0.435 & 0.0618*** \\
+ & (.) & (-0.26) & (2.17) & (77.67) & (-0.38) & (77.70) \\
+Cash-flow rate & 0 & 13.10 & -10.79** & -10.80*** & 13.10 & -10.79*** \\
+ & (.) & (0.94) & (-2.70) & (-33.01) & (1.16) & (-32.85) \\
+Constant & 0 & 17.22 & 6.183 & 13.35*** & 17.22** & 6.183*** \\
+ & (.) & (1.53) & (0.78) & (8.47) & (2.68) & (4.02) \\
+Sargan $p$-value & $8.70\times10^{-17}$ & $4.68\times10^{-43}$ & $3.19\times10^{-16}$ & $8.70\times10^{-17}$ & $4.68\times10^{-43}$ & $3.19\times10^{-16}$ \\
+Observations & 10,669 & 170 & 10,499 & 10,669 & 170 & 10,499 \\
+\addlinespace
+\multicolumn{7}{l}{\textit{Panel B: Euler equation}}\\
+Lagged investment rate & 1.109 & 2.780 & 1.109 & 1.109*** & 2.780 & 1.109*** \\
+ & (1.15) & (0.58) & (1.15) & (1494.08) & (0.58) & (1492.03) \\
+Operating-income rate & -9.707 & -11.11 & -9.597 & -9.707*** & -11.11 & -9.597*** \\
+ & (-1.90) & (-0.58) & (-1.91) & (-365.48) & (-0.58) & (-361.98) \\
+Lagged investment rate squared & -0.0000387 & -0.0560 & -0.0000387 & -0.0000387*** & -0.0560 & -0.0000387*** \\
+ & (-1.17) & (-0.55) & (-1.17) & (-1358.07) & (-0.55) & (-1356.08) \\
+Constant & -11.31 & 48.27 & -11.44 & -11.31*** & 48.27 & -11.44*** \\
+ & (-0.37) & (1.42) & (-0.37) & (-21.54) & (1.42) & (-22.01) \\
+Sargan $p$-value & 0 & 0.0149 & 0 & 0 & 0.0149 & 0 \\
+Observations & 16,995 & 283 & 16,712 & 16,995 & 283 & 16,712 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item All specifications include year effects and use lags two through four as GMM-style instruments. Test statistics are in parentheses. * $p<0.05$, ** $p<0.01$, *** $p<0.001$.
+\end{tablenotes}
+\end{threeparttable}
+\end{sidewaystable}
+
+\subsection{Interpretation and implementation limits}
+
+The estimates do not provide a clean financing-constraint result. The conventional prediction is a positive cash-flow coefficient that is larger among firms with weaker access to external finance. Instead, corrected GMM estimates are significantly negative mainly in the full and large-firm samples. The small-firm samples are tiny. Moreover, the Sargan $p$-values are close to zero, so the joint validity of the instrument sets is rejected. The uncorrected standard errors generate implausibly large test statistics, while corrected inference is much weaker. The reported output also omits the Arellano--Bond AR(1) and AR(2) tests needed to assess the lag instruments.
+
+Several implementation choices further narrow the conclusion. The regressions use contemporaneous Q and cash flow rather than their beginning-of-period values. The pooled Q regression is OLS rather than a within estimator and does not include year effects. The baseline size cutoff is 75 employees rather than the broader 250-worker classification, and the interaction specification allows cash-flow sensitivity, but not Q sensitivity, to vary with size. Only two-step GMM is reported, so there is no one-step comparison. The Q outlier routine drops an entire firm when any Q observation lies outside the percentile bounds, which changes the estimand relative to observation-level winsorization.
+
+The data construction also contains differences from commonly used benchmark definitions. Cash flow is divided by property, plant, and equipment rather than total assets. The alternative output measure repeats the value-added output calculation instead of using deflated sales. The investment rate is not subjected to upper-tail winsorization. These choices do not make the exercise uninformative, but they mean the estimates should be presented as exploratory evidence rather than a definitive test.
+
+The broader theoretical critique points in the same direction. Cash flow may proxy for unmeasured profitability; size may not rank constraints correctly; distressed firms may have low investment sensitivity because they use cash to repair their balance sheets; and imperfect competition can produce the same regression pattern without costly external finance. A credible conclusion would require better timing, a disciplined instrument set, valid AR and overidentification diagnostics, and robustness to alternative measures of investment opportunities and constraint status.
+
+\section{A structural investment model}
+
+\subsection{Environment}
+
+The structural exercise makes technology, adjustment costs, and financing costs explicit. A firm with productivity $z$ and capital $k$ chooses next period's capital $k'$:
+\begin{equation}
+V(z,k)=\max_{k'}\left\{\Pi(k,z)-AC(z,k,k')-\eta(d(k,k',z))+\beta E[V(z',k')\mid z]\right\}.
+\label{eq:bellman}
+\end{equation}
+Operating resources net of investment purchases are
+\begin{equation}
+\Pi(k,z)=zk^{\alpha}-pk'+p(1-\delta)k.
+\end{equation}
+Adjustment costs contain convex and fixed components,
+\begin{equation}
+AC(z,k,k')=\frac{\gamma_c}{2}\left(\frac{k'-(1-\delta)k}{k}\right)^2k
++\gamma_f y\,\mathbf{1}\{k'\neq(1-\delta)k\}.
+\end{equation}
+Distributions to shareholders are $d=\Pi-AC$. Negative distributions require equity issuance, with cost
+\begin{equation}
+\eta(d)=\left(\eta_0+\eta_1|d|\right)\mathbf{1}\{d<0\}.
+\end{equation}
+Productivity follows
+\begin{equation}
+\log z_t=\rho\log z_{t-1}+\sigma\varepsilon_t, \qquad \varepsilon_t\sim N(0,1).
+\end{equation}
+
+The quadratic adjustment parameter $\gamma_c$ encourages smooth investment. A positive fixed cost $\gamma_f$ creates periods of inaction followed by discrete investment. The fixed issuance cost $\eta_0$ discourages frequent equity-market participation, while $\eta_1$ raises the marginal cost of external equity. In the baseline calibration $\gamma_f=0$, so adjustment is governed by the convex cost rather than a fixed investment cost.
+
+\begin{table}[H]
+\centering
+\caption{Baseline structural calibration}
+\label{tab:calibration}
+\begin{tabular}{clrl}
+\toprule
+Parameter & Interpretation & Value & Restriction \\
+\midrule
+$\alpha$ & Capital elasticity in production & 0.70 & $0<\alpha<1$ \\
+$p$ & Relative price of capital & 1.20 & $p>0$ \\
+$\delta$ & Depreciation rate & 0.10 & $0<\delta<1$ \\
+$r$ & Real interest rate & 0.04 & $r>-1$ \\
+$\rho$ & Productivity persistence & 0.80 & $|\rho|<1$ \\
+$\sigma$ & Innovation standard deviation & 0.20 & $\sigma>0$ \\
+$\gamma_f$ & Fixed adjustment cost & 0 & $\gamma_f\geq0$ \\
+$\gamma_c$ & Convex adjustment cost & 0.05 & $\gamma_c\geq0$ \\
+$\eta_0$ & Fixed equity-issuance cost & 0.08 & $\eta_0\geq0$ \\
+$\eta_1$ & Variable equity-issuance cost & 0.028 & $\eta_1\geq0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Discretization and value-function iteration}
+
+The AR(1) productivity process is approximated by an 11-state Markov chain using Tauchen's method \citep{tauchen1986}. Capital is represented by 100 geometrically spaced points. The upper bound is tied to the most productive state, while the lower bound is $k_{\max}(1-\delta)^{99}$.
+
+Starting from $V_0=0$, the code evaluates the Bellman right-hand side for every current state $(z,k)$ and every candidate $k'$. It stores both the maximizing value and the index of the optimal capital choice. Iteration continues until
+\begin{equation}
+\|V_{n+1}-V_n\|_{\infty}<10^{-5}.
+\end{equation}
+The resulting policy and value functions at median productivity are shown in \cref{fig:policyvalue}. The policy function is increasing but lies below the 45-degree line at high capital. The value function is increasing and nearly linear over much of the displayed grid.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}
+\includegraphics[width=\linewidth]{policy_function.png}
+\caption{Capital policy and 45-degree line}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+\includegraphics[width=\linewidth]{value_function.png}
+\caption{Value function}
+\end{subfigure}
+\caption{Model solution at median productivity}
+\label{fig:policyvalue}
+\end{figure}
+
+\subsection{The stationary distribution}
+
+The ergodic distribution is computed without simulating individual firms. Starting from a uniform mass over the state grid, the algorithm pushes each state's probability mass through the capital policy and the productivity transition matrix:
+\begin{equation}
+\mu_{n+1}(z_\ell,k^*(z_i,k_j))mathrel{+}=\mu_n(z_i,k_j)\Pi_{i\ell}.
+\end{equation}
+Iteration stops when the maximum change is below $10^{-7}$. \Cref{fig:ergodic} plots the capital distribution at median productivity and at neighboring productivity states. Higher productivity shifts mass toward larger capital holdings. The multimodal shape reflects the discrete grid and the policy's mapping of many current states into common future capital points.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{ergodic_distribution.png}
+\caption{Ergodic distribution of capital at three productivity states}
+\label{fig:ergodic}
+\end{figure}
+
+The stationary model moments are reported in \cref{tab:modelmoments}. The investment variance is large relative to the mean rate, consistent with the visibly dispersed simulated paths.
+
+\begin{table}[H]
+\centering
+\caption{Moments implied by the stationary distribution}
+\label{tab:modelmoments}
+\begin{tabular}{lr}
+\toprule
+Moment & Model value \\
+\midrule
+Mean investment rate, $E(I/K)$ & 0.138241 \\
+Variance of investment, $\operatorname{Var}(I)$ & 3,282.73 \\
+Mean distribution-capital ratio, $E(D/K)$ & 0.0673609 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Simulation and simulated method of moments}
+
+\subsection{Simulated paths}
+
+The economy is simulated for 5,000 retained periods after a 1,000-period burn-in. Productivity begins at its median state and evolves according to the Tauchen transition matrix. Given each productivity draw and the previous capital index, the policy function selects the next capital stock. Investment, profit, adjustment cost, distributions, and equity-issuance costs are then reconstructed from the model equations.
+
+\Cref{fig:paths} shows the resulting series. Capital is persistent but occasionally moves to very high grid points. Investment fluctuates around zero with sharp positive and negative observations, while profit inherits variation from both productivity and capital adjustment.
+
+\begin{figure}[p]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}
+\includegraphics[width=\linewidth]{investment_path.png}
+\caption{Investment}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+\includegraphics[width=\linewidth]{capital_path.png}
+\caption{Capital}
+\end{subfigure}
+\vspace{0.8em}
+\begin{subfigure}[t]{0.62\textwidth}
+\includegraphics[width=\linewidth]{profit_path.png}
+\caption{Profit}
+\end{subfigure}
+\caption{Simulated paths after burn-in}
+\label{fig:paths}
+\end{figure}
+
+\subsection{Moment matching}
+
+The estimation targets three moments: the mean investment rate, the mean distribution-capital ratio, and the variance of investment. Data counterparts are read from firm-by-year Compustat files for $I/K$, $D/K$, and investment. For each trial parameter vector
+\begin{equation}
+\theta=(\alpha,\delta,\gamma_c),
+\end{equation}
+the model is solved again, 3,000 simulated histories are generated, and the simulated moments $m_s(\theta)$ are compared with the data moments $m_d$. The objective is
+\begin{equation}
+J(\theta)=\left[m_s(\theta)-m_d\right]'W\left[m_s(\theta)-m_d\right].
+\end{equation}
+The Python implementation uses SLSQP with bounds and a diagonal weighting matrix based on inverse sample dispersion. The preliminary estimates are shown in \cref{tab:smm}.
+
+\begin{table}[H]
+\centering
+\caption{Preliminary SMM parameter estimates}
+\label{tab:smm}
+\begin{tabular}{lrr}
+\toprule
+Parameter & Baseline calibration & SMM estimate \\
+\midrule
+Capital elasticity, $\alpha$ & 0.700000 & 0.721101 \\
+Depreciation, $\delta$ & 0.100000 & 0.013894 \\
+Convex adjustment cost, $\gamma_c$ & 0.050000 & 0.013850 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The estimated capital elasticity remains close to its calibration. Depreciation and the convex adjustment-cost parameter fall sharply. Mechanically, a lower $\gamma_c$ permits more volatile investment, while a lower $\delta$ changes both the capital law of motion and average investment needs. These estimates should be treated as provisional because the estimation did not report standard errors, an identification analysis, or sensitivity to starting values and alternative weighting matrices.
+
+\subsection{What the structural model adds}
+
+The structural approach addresses several weaknesses of the reduced-form cash-flow test. Investment opportunities are generated by an explicit productivity process rather than summarized entirely by measured average Q. Adjustment costs and equity-issuance costs enter separately, so a profit--investment correlation can arise even when the financing parameters are fixed. Solving for the policy rule also respects the nonlinear interaction between productivity, capital, and external finance. Counterfactual changes in $\eta_0$, $\eta_1$, or $\gamma_c$ can therefore be interpreted within the model rather than through a single regression coefficient.
+
+The exercise also connects directly to the Cooper--Ejarque critique. A model with decreasing returns or market power can generate cash-flow sensitivity without a binding financial constraint. By matching moments under explicit alternative mechanisms, structural estimation can ask whether external-finance costs improve fit once technology and adjustment costs are present.
+
+\subsection{Limitations of the structural implementation}
+
+The current implementation does not yet deliver that full comparison. First, the empirical investment-rate file appears to store percentages, while the model computes $I/K$ as a decimal. The estimation code does not divide the data by 100. A difference of this size can dominate the SMM objective.
+
+Second, the data-export step that creates the three moment files is not contained in the main Stata program. The definitions and sample behind $D/K$ therefore cannot be audited from a single reproducible pipeline. Third, the estimation uses a dispersion-based diagonal weighting matrix rather than an identity matrix, and it does not estimate an optimal SMM weighting matrix.
+
+Fourth, the capital grid is constructed once from the baseline calibration and is not rebuilt as $\alpha$, $\delta$, and $\gamma_c$ change. The initial capital index is hard-coded at 81 rather than recomputed from each candidate parameter vector. The simulation loop also leaves the final flow observation at its initialized value. These choices can alter simulated moments.
+
+Fifth, three moments provide limited information about three parameters and leave no overidentifying restrictions with which to assess model fit. There are no parameter standard errors, no numerical derivatives or identification diagnostics, and no evidence that the reported optimum is global. The computation is sufficiently demanding that the estimates should be viewed as preliminary.
+
+Finally, the model is partial equilibrium and represents a single firm type. It excludes permanent heterogeneity, debt, default, collateral, aggregate shocks, and the banking channel described earlier. The equity-issuance friction is imposed in a simple reduced form. A stronger exercise would compare a frictionless model, a market-power model, and several financial-friction specifications using the same moments and would assess which mechanism improves fit.
+
+\section{Conclusion}
+
+The empirical panel documents substantial heterogeneity in firm growth, profitability, and investment. Average Q has the expected positive sign in several specifications, but the cash-flow evidence does not line up with the standard prediction that smaller, more constrained firms should display greater positive sensitivity. Corrected GMM inference is weak, the overidentification tests reject, and essential serial-correlation diagnostics are absent. The reduced-form analysis therefore identifies correlations, not a credible causal effect of financing constraints on investment.
+
+That cautious reading is consistent with the theory. Average Q can mismeasure marginal profitability, cash flow can forecast demand, market power can generate a profit coefficient without a constraint, and cash-flow sensitivity can be nonmonotonic in financial health. Alternative tests based on cash saving and precautionary liquidity offer sharper predictions, but they also require a credible classification of firms and careful treatment of endogeneity.
+
+The structural model is a useful next step because it separates productivity, adjustment costs, and equity-issuance costs within a solved dynamic model. The policy functions, stationary distribution, and simulations demonstrate the full solution method, and the SMM routine links the model back to Compustat moments. The preliminary parameter estimates are not yet reliable enough for substantive inference. Correcting units, rebuilding the grid inside the estimator, documenting the moment files, adding more moments, and reporting uncertainty would turn the computational exercise into a reproducible structural test of financial frictions.
+
+\appendix
+
+\section{Reproducibility and specification audit}
+
+\begin{longtable}{p{0.25\textwidth}p{0.33\textwidth}p{0.34\textwidth}}
+\caption{Specification and implementation choices}\label{tab:audit}\\
+\toprule
+Item & Benchmark specification & Implemented specification \\
+\midrule
+\endfirsthead
+\toprule
+Item & Benchmark specification & Implemented specification \\
+\midrule
+\endhead
+Cash-flow denominator & Total assets in the initial data construction; capital in the Q equation & Net property, plant, and equipment \\
+Alternative output & Deflated sales & Repeats value-added output \\
+Investment-rate outlier treatment & Upper 5 percent winsorization & Not applied \\
+Firm count & Permanent firm identifier & Company name used in the early count \\
+Q timing & Beginning-of-period Q & Contemporaneous Q \\
+Cash-flow timing & Lagged cash flow & Contemporaneous cash flow \\
+Pooled estimator & Within estimator with year effects & Pooled OLS without year effects \\
+Size threshold & 250 employees & 75 employees \\
+Heterogeneous slopes & Interactions with Q and cash flow & Interaction with cash flow only \\
+GMM comparison & One-step and two-step & Two-step only \\
+Serial correlation & Report AR(1) and AR(2) tests & Not reported \\
+Structural weighting matrix & Identity in the design & Diagonal inverse-dispersion weights \\
+Investment-rate units & Common units in data and model & Data appear to be percent; model is decimal \\
+Grid during SMM & Recompute for each parameter vector & Baseline grid reused \\
+Inference for SMM & Standard errors and fit assessment & Point estimates only \\
+\bottomrule
+\end{longtable}
+
+\section{Dynamic-panel diagnostic guide}
+
+The Arellano--Bond tests concern serial correlation in differenced residuals. First-order correlation is expected after differencing, but second-order correlation should be absent. A desirable pattern is rejection of no AR(1) and failure to reject no AR(2). Significant AR(2) invalidates commonly used lagged-level instruments.
+
+The Sargan or Hansen test evaluates the joint overidentifying restrictions. Its null is that the instruments are valid. A small $p$-value rejects either the instrument set or the maintained model. A very large $p$-value is not automatically reassuring because instrument proliferation can weaken the test. Instrument counts should be limited relative to the number of firms, for example by restricting the lag window or collapsing the instrument matrix.
+
+\begin{thebibliography}{99}
+
+\bibitem[Almeida and Campello(2007)]{almeidacampello2007}
+Almeida, H. and Campello, M. (2007).
+Financial constraints, asset tangibility, and corporate investment.
+\textit{Review of Financial Studies}, 20, 1429--1460.
+
+\bibitem[Almeida, Campello, and Weisbach(2004)]{almeidacampelloweisbach2004}
+Almeida, H., Campello, M., and Weisbach, M. S. (2004).
+The cash flow sensitivity of cash.
+\textit{Journal of Finance}, 59, 1777--1804.
+
+\bibitem[Arellano and Bond(1991)]{arellanobond1991}
+Arellano, M. and Bond, S. (1991).
+Some tests of specification for panel data: Monte Carlo evidence and an application to employment equations.
+\textit{Review of Economic Studies}, 58, 277--297.
+
+\bibitem[Blundell and Bond(1998)]{blundellbond1998}
+Blundell, R. and Bond, S. (1998).
+Initial conditions and moment restrictions in dynamic panel data models.
+\textit{Journal of Econometrics}, 87, 115--143.
+
+\bibitem[Cooper and Ejarque(2003)]{cooperejarque2003}
+Cooper, R. and Ejarque, J. (2003).
+Financial frictions and investment: A requiem in Q.
+\textit{Review of Economic Dynamics}, 6, 710--728.
+
+\bibitem[Erickson and Whited(2000)]{ericksonwhited2000}
+Erickson, T. and Whited, T. M. (2000).
+Measurement error and the relationship between investment and q.
+\textit{Journal of Political Economy}, 108, 1027--1057.
+
+\bibitem[Fazzari, Hubbard, and Petersen(1988)]{fazzari1988}
+Fazzari, S. M., Hubbard, R. G., and Petersen, B. C. (1988).
+Financing constraints and corporate investment.
+\textit{Brookings Papers on Economic Activity}, 1, 141--206.
+
+\bibitem[Gertler and Karadi(2011)]{gertlerkaradi2011}
+Gertler, M. and Karadi, P. (2011).
+A model of unconventional monetary policy.
+\textit{Journal of Monetary Economics}, 58, 17--34.
+
+\bibitem[Han and Qiu(2007)]{hanqiu2007}
+Han, S. and Qiu, J. (2007).
+Corporate precautionary cash holdings.
+\textit{Journal of Corporate Finance}, 13, 43--57.
+
+\bibitem[Kaplan and Zingales(1997)]{kaplanzingales1997}
+Kaplan, S. N. and Zingales, L. (1997).
+Do investment-cash flow sensitivities provide useful measures of financing constraints?
+\textit{Quarterly Journal of Economics}, 112, 169--215.
+
+\bibitem[Tauchen(1986)]{tauchen1986}
+Tauchen, G. (1986).
+Finite state Markov-chain approximations to univariate and vector autoregressions.
+\textit{Economics Letters}, 20, 177--181.
+
+\bibitem[Windmeijer(2005)]{windmeijer2005}
+Windmeijer, F. (2005).
+A finite sample correction for the variance of linear efficient two-step GMM estimators.
+\textit{Journal of Econometrics}, 126, 25--51.
+
+\bibitem[Young(2010)]{young2010}
+Young, E. R. (2010).
+Solving the incomplete markets model with aggregate uncertainty using the Krusell--Smith algorithm and non-stochastic simulations.
+\textit{Journal of Economic Dynamics and Control}, 34, 36--41.
+
+\end{thebibliography}
+
+\end{document}

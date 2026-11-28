@@ -1,0 +1,40 @@
+# Licensed or private empirical data
+data_private/
+**/raw/
+**/processed/
+**/cleaned/
+**/merged/
+*.dta
+*.sas7bdat
+*.parquet
+*.feather
+*.csv
+*.xls
+*.xlsx
+*.zip
+
+# Data files are private by default. Keep only the documented simulation.
+data/*
+!data/README.md
+!data/simulated_data.csv
+
+# Locally generated empirical outputs
+results/
+*.gph
+*.rtf
+*.log
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.out
+*.synctex.gz
+*.toc
+
+# MATLAB and operating-system files
+*.asv
+*.m~
+.DS_Store
